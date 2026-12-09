@@ -70,3 +70,16 @@ export function getRepositoryAnalysis(
     { signal }
   );
 }
+
+
+export function getKnowledgeGraph(
+  repositoryId: string,
+  signal?: AbortSignal
+): Promise<
+  import("../types/graph").KnowledgeGraph
+> {
+  return request(
+    `/api/repositories/${repositoryId}/graph`,
+    { signal }
+  );
+}

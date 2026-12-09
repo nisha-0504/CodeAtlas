@@ -17,6 +17,7 @@ import {
 
 import FileTree from "./components/FileTree";
 import CodeIntelligence from "./components/CodeIntelligence";
+import ArchitectureExplorer from "./components/ArchitectureExplorer";
 
 import {
   importRepository,
@@ -54,7 +55,7 @@ function App() {
   const [url, setUrl] = useState("");
 
   const [view, setView] =
-    useState<"overview" | "analysis">("overview");
+    useState<"overview" | "analysis" | "architecture">("overview");
 
   const [sourceLine, setSourceLine] =
     useState<number | null>(null);
@@ -306,6 +307,16 @@ function App() {
                 Code Intelligence
               </button>
 
+              <button
+                className={
+                  view === "architecture" ? "active" : ""
+                }
+                onClick={() => setView("architecture")}
+              >
+                <Network size={17} />
+                Architecture Explorer
+              </button>
+
             </nav>
 
             <div hidden={view !== "overview"}>
@@ -460,6 +471,17 @@ function App() {
 
             {view === "analysis" && (
               <CodeIntelligence
+                key={repo.repository_id}
+                repositoryId={repo.repository_id}
+                onOpenSource={(path, line) => {
+                  setView("overview");
+                  void openFile(path, line);
+                }}
+              />
+            )}
+
+            {view === "architecture" && (
+              <ArchitectureExplorer
                 key={repo.repository_id}
                 repositoryId={repo.repository_id}
                 onOpenSource={(path, line) => {

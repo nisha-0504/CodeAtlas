@@ -98,3 +98,46 @@
 
 22 automated tests passed.
 
+
+## Day 4 — Interactive Architecture Explorer
+
+### Concepts to revise
+
+- React Flow
+- Dagre graph layout
+- Graph visualization
+- Directed dependency graphs
+- Hierarchical layouts
+- Controlled React components
+- Node and edge filtering
+- Graph neighbourhood traversal
+- Interactive graph state
+- TypeScript graph interfaces
+- JSON export using Blob
+
+### Architecture decisions
+
+- Default to module-level visualization.
+- Support four graph visualization modes.
+- Use colours to distinguish relationship types.
+- Highlight immediate dependencies of selected nodes.
+- Provide source code navigation from graph nodes.
+- Limit rendered graphs to 250 nodes and 1000 edges.
+
+### Actual CodeAtlas benchmark
+
+- Graph nodes: 101
+- Graph edges: 189
+- Resolved calls: 90
+- Unresolved calls: 326
+- Resolution coverage: 21.63%
+- Python files analysed: 12
+- Processing time: 0.1817 seconds
+
+### Current limitations
+
+- Static relationships are inferred.
+- Large graphs require filtering and focus mode.
+- Dynamic Python dependencies remain partially unresolved.
+- Transitive impact analysis is not yet implemented.
+
