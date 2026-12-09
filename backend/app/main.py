@@ -37,3 +37,8 @@ def health_check():
 from backend.app.repository import router as repository_router
 
 app.include_router(repository_router)
+
+
+from backend.app.analysis import router as analysis_router
+
+app.include_router(analysis_router)

@@ -568,3 +568,51 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* CodeAtlas workspace navigation */
+
+.workspace-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px;
+  margin-bottom: 25px;
+  background: #101521;
+  border: 1px solid #293144;
+  border-radius: 10px;
+}
+
+.workspace-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: transparent;
+  color: #8995ae;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.workspace-tabs button:hover {
+  color: #c7d2fe;
+  background: #818cf810;
+}
+
+.workspace-tabs button.active {
+  background: #818cf820;
+  border-color: #818cf835;
+  color: #c7d2fe;
+}
+
+.code-line.highlighted {
+  background: #818cf825;
+  box-shadow: inset 3px 0 #818cf8;
+}
+
+.code-line.highlighted > span {
+  color: #c7d2fe;
+}
+

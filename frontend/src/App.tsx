@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 import {
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import FileTree from "./components/FileTree";
+import CodeIntelligence from "./components/CodeIntelligence";
 
 import {
   importRepository,
@@ -51,6 +52,12 @@ function formatSize(bytes: number) {
 
 function App() {
   const [url, setUrl] = useState("");
+
+  const [view, setView] =
+    useState<"overview" | "analysis">("overview");
+
+  const [sourceLine, setSourceLine] =
+    useState<number | null>(null);
   const [repo, setRepo] =
     useState<RepositoryData | null>(null);
 
@@ -70,6 +77,17 @@ function App() {
 
   const fileRequest = useRef(0);
 
+  useEffect(() => {
+    if (file && sourceLine !== null && view === "overview") {
+      document
+        .getElementById(`source-line-${sourceLine}`)
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+    }
+  }, [file, sourceLine, view]);
+
   async function handleImport(e: FormEvent) {
     e.preventDefault();
 
@@ -82,6 +100,8 @@ function App() {
     setRepo(null);
     setFile(null);
     setSelected("");
+    setSourceLine(null);
+    setView("overview");
     setFileError("");
     setFileLoading(false);
     setSearch("");
@@ -100,7 +120,11 @@ function App() {
     }
   }
 
-  async function openFile(path: string) {
+  async function openFile(
+    path: string,
+    line: number | null = null
+  ) {
+    setSourceLine(line);
     if (!repo) return;
 
     const requestId = ++fileRequest.current;
@@ -264,6 +288,28 @@ function App() {
               </span>
             </div>
 
+            <nav className="workspace-tabs">
+
+              <button
+                className={view === "overview" ? "active" : ""}
+                onClick={() => setView("overview")}
+              >
+                <FolderTree size={17} />
+                Repository Overview
+              </button>
+
+              <button
+                className={view === "analysis" ? "active" : ""}
+                onClick={() => setView("analysis")}
+              >
+                <Code2 size={17} />
+                Code Intelligence
+              </button>
+
+            </nav>
+
+            <div hidden={view !== "overview"}>
+
             <div className="stats-grid">
               {stats.map(stat => (
                 <div
@@ -393,7 +439,12 @@ function App() {
                       {file.content.split(/\r?\n/)
                         .map((line, i) => (
                           <div
-                            className="code-line"
+                            className={
+                              sourceLine === i + 1
+                                ? "code-line highlighted"
+                                : "code-line"
+                            }
+                            id={`source-line-${i + 1}`}
                             key={i}
                           >
                             <span>{i + 1}</span>
@@ -405,6 +456,19 @@ function App() {
                 )}
               </section>
             </div>
+            </div>
+
+            {view === "analysis" && (
+              <CodeIntelligence
+                key={repo.repository_id}
+                repositoryId={repo.repository_id}
+                onOpenSource={(path, line) => {
+                  setView("overview");
+                  void openFile(path, line);
+                }}
+              />
+            )}
+
           </section>
         )}
 

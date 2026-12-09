@@ -24,16 +24,25 @@ Change Impact Analysis Platform.
 - [ ] Final functionality testing
 - [ ] Git commit
 
+
 ## Day 2 — Static Code Intelligence
 
-- [ ] Abstract Syntax Tree parsing
-- [ ] Function extraction
-- [ ] Class extraction
-- [ ] Import extraction
-- [ ] Function call extraction
-- [ ] Source line mapping
-- [ ] Cyclomatic complexity
-- [ ] Code analysis API
+- [x] Abstract Syntax Tree parsing
+- [x] Function extraction
+- [x] Class and method extraction
+- [x] Parameter extraction
+- [x] Import extraction
+- [x] Function call extraction
+- [x] Source line mapping
+- [x] Cyclomatic complexity estimation
+- [x] Repository-wide static analysis
+- [x] Code analysis API
+- [x] Complexity visualization
+- [x] Function and class explorer
+- [x] Symbol search, filtering and sorting
+- [x] Source code navigation
+- [x] Automated backend testing
+- [x] Frontend integration and testing
 
 ## Upcoming Milestones
 

@@ -57,3 +57,16 @@ export function getFileContent(
     `/api/repositories/${repositoryId}/file?${query}`
   );
 }
+
+
+export function getRepositoryAnalysis(
+  repositoryId: string,
+  signal?: AbortSignal
+): Promise<
+  import("../types/analysis").RepositoryAnalysis
+> {
+  return request(
+    `/api/repositories/${repositoryId}/analysis`,
+    { signal }
+  );
+}
