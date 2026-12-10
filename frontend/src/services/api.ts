@@ -83,3 +83,50 @@ export function getKnowledgeGraph(
     { signal }
   );
 }
+
+
+export function getSearchIndex(
+  repositoryId: string,
+  signal?: AbortSignal
+): Promise<import("../types/search").SearchIndex> {
+
+  return request(
+    `/api/repositories/${repositoryId}/index`,
+    { signal }
+  );
+}
+
+
+export function buildSearchIndex(
+  repositoryId: string
+): Promise<import("../types/search").SearchIndex> {
+
+  return request(
+    `/api/repositories/${repositoryId}/index`,
+    { method: "POST" }
+  );
+}
+
+
+export function searchCode(
+  repositoryId: string,
+  query: string,
+  mode: import("../types/search").SearchMode,
+  topK = 10
+): Promise<import("../types/search").SearchResponse> {
+
+  return request(
+    `/api/repositories/${repositoryId}/search`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        query,
+        mode,
+        top_k: topK
+      })
+    }
+  );
+}

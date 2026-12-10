@@ -87,6 +87,25 @@ Change Impact Analysis Platform.
 - [x] Graph JSON export implementation
 - [x] Graph readability improvements
 
+
+## Day 5 — AI Code Search and Hybrid Retrieval
+
+- [x] Local Sentence Transformer integration
+- [x] 384-dimensional semantic embeddings
+- [x] AST-aware code chunking
+- [x] Token-aware overlapping chunks
+- [x] Repository-wide indexing
+- [x] Persistent NumPy vector storage
+- [x] Cosine similarity search
+- [x] Code-aware keyword tokenization
+- [x] BM25 keyword retrieval
+- [x] Reciprocal Rank Fusion
+- [x] Hybrid search API
+- [x] Interactive AI Search dashboard
+- [x] Source code preview and navigation
+- [x] Retrieval performance metrics
+- [x] Automated retrieval test implementation
+
 ## Upcoming Milestones
 
 Day 3: Knowledge graph and dependency analysis

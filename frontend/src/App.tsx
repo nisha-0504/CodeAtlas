@@ -18,6 +18,7 @@ import {
 import FileTree from "./components/FileTree";
 import CodeIntelligence from "./components/CodeIntelligence";
 import ArchitectureExplorer from "./components/ArchitectureExplorer";
+import AISearch from "./components/AISearch";
 
 import {
   importRepository,
@@ -55,7 +56,7 @@ function App() {
   const [url, setUrl] = useState("");
 
   const [view, setView] =
-    useState<"overview" | "analysis" | "architecture">("overview");
+    useState<"overview" | "analysis" | "architecture" | "search">("overview");
 
   const [sourceLine, setSourceLine] =
     useState<number | null>(null);
@@ -317,6 +318,16 @@ function App() {
                 Architecture Explorer
               </button>
 
+              <button
+                className={
+                  view === "search" ? "active" : ""
+                }
+                onClick={() => setView("search")}
+              >
+                <Search size={17} />
+                AI Search
+              </button>
+
             </nav>
 
             <div hidden={view !== "overview"}>
@@ -482,6 +493,17 @@ function App() {
 
             {view === "architecture" && (
               <ArchitectureExplorer
+                key={repo.repository_id}
+                repositoryId={repo.repository_id}
+                onOpenSource={(path, line) => {
+                  setView("overview");
+                  void openFile(path, line);
+                }}
+              />
+            )}
+
+            {view === "search" && (
+              <AISearch
                 key={repo.repository_id}
                 repositoryId={repo.repository_id}
                 onOpenSource={(path, line) => {

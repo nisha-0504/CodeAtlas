@@ -141,3 +141,62 @@
 - Dynamic Python dependencies remain partially unresolved.
 - Transitive impact analysis is not yet implemented.
 
+
+## Day 5 — AI Code Search and Hybrid Retrieval
+
+### Concepts to revise
+
+- Natural language processing
+- Sentence Transformers
+- Tokenization
+- Vector embeddings
+- Semantic search
+- Cosine similarity
+- AST-aware chunking
+- Token overlap
+- BM25 ranking algorithm
+- Inverse document frequency
+- Reciprocal Rank Fusion
+- Hybrid information retrieval
+- Persistent vector indexing
+- Lazy model initialization
+
+### Technologies
+
+- PyTorch
+- Sentence Transformers
+- Hugging Face
+- all-MiniLM-L6-v2
+- NumPy
+- Rank BM25
+
+### Actual CodeAtlas benchmark
+
+- Indexed chunks: 144
+- Embedding dimensions: 384
+- Vector index size: 234 KB
+- Semantic search time: 12.5 ms
+- Keyword search time: 7.4 ms
+- Hybrid search time: 12.8 ms
+- Correct first-ranked symbol in all three modes:
+  validate_github_url
+
+### Architecture decisions
+
+- Run embeddings locally on CPU.
+- Load the embedding model lazily.
+- Preserve AST symbol IDs for future GraphRAG integration.
+- Store embeddings using compressed NumPy indexes.
+- Use exact cosine similarity for bounded repositories.
+- Combine semantic and keyword rankings using RRF.
+
+### Current limitations
+
+- Python-only retrieval.
+- Maximum 3000 chunks per repository.
+- General-purpose embedding model.
+- Duplicate symbols may appear across chunks.
+- BM25 index is reconstructed for each query.
+- Formal retrieval quality evaluation is pending.
+- LLM-based answer generation is not implemented yet.
+

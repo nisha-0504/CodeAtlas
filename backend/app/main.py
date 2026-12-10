@@ -47,3 +47,8 @@ app.include_router(analysis_router)
 from backend.app.graph_api import router as graph_router
 
 app.include_router(graph_router)
+
+
+from backend.app.search_api import router as search_router
+
+app.include_router(search_router)
